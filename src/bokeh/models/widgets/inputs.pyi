@@ -32,10 +32,11 @@ from ..callbacks import CustomJS
 from ..dom import HTML
 from ..formatters import TickFormatter
 from ..ui import Tooltip
+from .completions import CompletionsProvider
 from .widget import Widget, _WidgetInit
 
 class _CompletionsCommonInit(TypedDict, total=False):
-    completions: list[str] | CustomJS
+    completions: list[str] | CompletionsProvider | CustomJS
     max_completions: Positive[int] | None
     min_characters: NonNegative[int]
     case_sensitive: bool
@@ -48,7 +49,7 @@ class CompletionsCommon(HasProps):
     @abstractmethod
     def __init__(self, **kwargs: Unpack[_CompletionsCommonInit]) -> None: ...
 
-    completions: list[str] | CustomJS = ...
+    completions: list[str] | CompletionsProvider | CustomJS = ...
     max_completions: Positive[int] | None = ...
     min_characters: NonNegative[int] = ...
     case_sensitive: bool = ...
